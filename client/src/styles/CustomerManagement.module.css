@@ -1,0 +1,30 @@
+/* CustomerManagement.module.css
+   Only handles desktop/mobile view toggling.
+   All other styles come from customerStyles.js (GLOBAL_CSS). */
+
+.desktopView {
+  display: block;
+}
+
+.mobileView {
+  display: none;
+}
+
+@media (max-width: 620px) {
+  .desktopView {
+    display: none;
+  }
+
+  .mobileView {
+    display: block;
+  }
+
+  .mobileCard {
+    border-radius: 8px;
+    transition: transform 0.15s ease;
+  }
+
+  .mobileCard:active {
+    transform: scale(0.98);
+  }
+}

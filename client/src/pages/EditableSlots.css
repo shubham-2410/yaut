@@ -1,0 +1,95 @@
+/* EditableSlots.css — edit day slots modal row styles */
+
+.slot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.slot-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-bottom: 1px solid #f0f0f0;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  transition: background .12s;
+}
+.slot-row:last-child { border-bottom: none; }
+
+.slot-free   { background: #f0fdf4; }
+.slot-locked { background: #fffbeb; }
+.slot-booked { background: #fff1f2; opacity: 0.75; }
+
+.time-input {
+  height: 34px;
+  width: 100px;
+  flex-shrink: 0;
+  padding: 0 8px;
+  font-size: 0.82rem;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  font-family: inherit;
+  color: #212529;
+  background: #fff;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.time-input:focus {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 3px rgba(13,110,253,.12);
+}
+.time-input:disabled {
+  background: #f8f9fa;
+  color: #adb5bd;
+  cursor: not-allowed;
+}
+
+.time-separator {
+  color: #6c757d;
+  font-weight: 500;
+  font-size: 0.875rem;
+  flex-shrink: 0;
+}
+
+.slot-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.icon-btn {
+  background: none;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  color: #495057;
+  padding: 3px 7px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+  line-height: 1;
+  font-family: inherit;
+}
+.icon-btn:hover:not(:disabled) {
+  background: #e9ecef;
+  border-color: #adb5bd;
+}
+.icon-btn.text-danger:hover:not(:disabled) {
+  background: #f8d7da;
+  border-color: #f5c2c7;
+  color: #842029;
+}
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Larger screens */
+@media (min-width: 600px) {
+  .slot-row   { gap: 10px; padding: 8px 12px; }
+  .time-input { width: 115px; font-size: 0.875rem; height: 36px; }
+  .icon-btn   { font-size: 0.85rem; padding: 4px 9px; }
+}
